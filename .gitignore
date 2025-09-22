@@ -1,0 +1,51 @@
+# Core LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.idx
+*.ilg
+*.ind
+*.log
+*.lol
+*.lof
+*.lot
+*.nav
+*.out
+*.run.xml
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+*.xdv
+
+# latexmk and similar tool caches
+*.fdb_latexmk
+*.fls
+
+# Glossaries, nomenclature, and acronym outputs
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+
+# Graphics/pgf externalization and minted temp files
+*_converted-to.*
+*_minted-*
+*.pyg
+
+# Intermediate formats (rarely tracked)
+*.dvi
+*.ps
+
+# Local build/export directories
+build/
+exports/
+
+# Editor and OS files
+.DS_Store
+*.swp
+*.swo
