@@ -1,0 +1,5 @@
+# Optional metadata used for templating the LaTeX sources.
+# Update these values and wire them into the build when needed.
+title: "Family Recipes"
+author: "Robbie's Mum"
+date: "\\today"

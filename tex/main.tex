@@ -1,0 +1,15 @@
+% !TeX program = pdflatex
+% Root LaTeX file for the recipe book.
+\documentclass[10pt]{memoir}
+
+\input{preamble}
+
+\begin{document}
+  \input{content/00-titlepage}
+  \frontmatter
+  \input{content/01-intro}
+  \mainmatter
+  % Recipes: include files from content/02-recipes as they are created.
+  \backmatter
+  \input{content/99-backmatter}
+\end{document}
