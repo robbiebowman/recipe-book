@@ -1,10 +1,48 @@
 % Shared packages, typography, and custom commands live here.
-% TODO: adjust layout to 5x8 in (127 x 203 mm) and add any custom formatting.
+% Layout tuned for Lulu's 5×8 in (127 × 203 mm) novella trim size.
 
 \usepackage[english]{babel}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
+\usepackage{graphicx}
+
+% Page layout: memoir handles trim + margins directly.
+\setstocksize{8in}{5in}
+\settrimmedsize{8in}{5in}{*}
+\settypeblocksize{6.5in}{3.5in}{*}
+\setlrmargins{*}{*}{1.2}   % Balance left/right margins
+\setulmargins{*}{*}{1.2}   % Balance upper/lower margins
+\setheadfoot{14pt}{36pt}
+\setheaderspaces{*}{12pt}{*}
+\checkandfixthelayout
+
+\setcounter{secnumdepth}{0}
+\settocdepth{section}
+
+% Helpers for recipe spreads.
+\newcommand{\recipeimage}[1]{%
+  \cleartoverso
+  \thispagestyle{empty}%
+  \vspace*{2em}%
+  \begin{center}
+    #1
+  \end{center}%
+  \clearpage
+}
+
+\newcommand{\recipeheading}[1]{%
+  \cleartorecto
+  \thispagestyle{plain}%
+  {\huge\bfseries #1\par}\vspace{1em}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}
+}
+
+\newcommand{\recipecontinuation}{%
+  \cleartorecto
+  \thispagestyle{plain}%
+}
 
 % Example metadata fallback; override via metadata.yaml if templating later.
 \title{Family Recipes}
