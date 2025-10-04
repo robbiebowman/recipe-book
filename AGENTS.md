@@ -1,37 +1,25 @@
-# Agent Guide
+# Repository Guidelines
 
-## Project Context
-- Repository holds digitized family recipes originally written on paper, now stored as Markdown files in `sources/`.
-- Goal is to typeset a physical recipe book to print through lulu.com in novella size (5" × 8" / 127 mm × 203 mm).
-- LaTeX will be used for production; TeX toolchain already installed locally.
+## Project Structure & Module Organization
+- Recipes stay in `sources/markdown/*.md`; photos live under `sources/photos/`.
+- LaTeX book files are under `tex/` (main driver `main.tex`, shared config in `preamble.tex`, chapter files in `content/`).
+- Built PDFs and aux files land in `tex/build/` (gitignored). Keep new images in `tex/images/` once finalised for inclusion.
 
-## Desired LaTeX Layout (`tex/`)
-```
-tex/
-├── main.tex              # Root LaTeX file (imports everything)
-├── preamble.tex          # Styling, packages, custom commands
-├── metadata.yaml         # Optional (title, author, date) if you want to template
-├── content/
-│   ├── 00-titlepage.tex  # Title page
-│   ├── 01-intro.tex      # Preface / dedication
-│   ├── 02-recipes/
-│   │   ├── recipe1.tex
-│   │   ├── recipe2.tex
-│   │   └── ...
-│   └── 99-backmatter.tex # Index, notes, colophon, etc.
-├── images/
-│   ├── recipe1.jpg
-│   ├── recipe2.jpg
-│   └── ...
-├── art/
-│   ├── cover.png         # Front cover artwork
-│   └── flourishes/       # Decorative flourishes or dividers
-├── build/                # Compiled PDFs, auxiliary files (gitignored)
-│   └── my-recipe-book.pdf
-└── Makefile              # For building: `make` → compiles to PDF
-```
+## Build, Test, and Development Commands
+- `make -C tex` — compile the full book with `latexmk`; output `tex/build/my-recipe-book.pdf`.
+- `make -C tex clean` — drop aux artefacts before committing or when TeX caches misbehave.
+- `latexmk -pdf -outdir=tex/build tex/main.tex` — alternate direct call for debugging compilation.
 
-## Notes for Future Agents
-- Keep content in ASCII unless the source material already uses other characters.
-- Respect any existing changes; never revert user modifications without explicit instruction.
-- Prefer `rg` for searches; shell commands should set `workdir` explicitly when executed through the CLI harness.
+## Coding Style & Naming Conventions
+- Markdown: title each recipe with `# Recipe Name`; keep headings and lists in plain ASCII.
+- LaTeX: use two-space indentation for environments; wrap long lines at ~100 chars for readability.
+- Assets: name images with lowercase-kebab (e.g., `lemon-drizzle-hero.jpg`); prefer 300 PPI flattened JPEG/PNG matching print size.
+
+## Testing & Proofing Guidelines
+- No automated tests; proof by compiling the PDF and visually checking layout, image placement, and page breaks at 100% zoom.
+- For major layout edits, run a fresh `make -C tex clean && make -C tex` to ensure reproducible builds.
+
+## Commit & Pull Request Guidelines
+- Follow short, imperative commit subjects (e.g., `Add lemon drizzle recipe`, `Refine preamble spacing`).
+- Limit each PR to one focused change set; include before/after screenshots or PDF page references when altering layout or imagery.
+- Mention related recipe files or assets in the PR description so reviewers can trace changes quickly.
