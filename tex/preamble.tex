@@ -1,5 +1,5 @@
 % Shared packages, typography, and custom commands live here.
-% Layout tuned for Lulu's 5×8 in (127 × 203 mm) novella trim size.
+% Layout tuned for Lulu's hardcover requirements (6 × 9 in trim, 0.125 in bleed).
 
 \usepackage[english]{babel}
 \usepackage[T1]{fontenc}
@@ -8,11 +8,14 @@
 \usepackage{graphicx}
 
 % Page layout: memoir handles trim + margins directly.
-\setstocksize{8in}{5in}
-\settrimmedsize{8in}{5in}{*}
-\settypeblocksize{6.5in}{3.5in}{*}
-\setlrmargins{*}{*}{1.2}   % Balance left/right margins
-\setulmargins{*}{*}{1.2}   % Balance upper/lower margins
+% Lulu spec: interior PDF must be 6.25 × 9.25 in (trim + 0.125 in bleed on three sides)
+\setstocksize{9.25in}{6.25in}
+\settrimmedsize{9in}{6in}{*}
+\settrims{0.125in}{0.125in}   % Bleed on top/outside edges
+% Safety margin: keep live content 0.5 in inside the trim on all edges
+\settypeblocksize{8in}{5in}{*}
+\setlrmarginsandblock{0.5in}{0.5in}{1}
+\setulmarginsandblock{0.5in}{0.6in}{*}
 \setheadfoot{14pt}{36pt}
 \setheaderspaces{*}{12pt}{*}
 \checkandfixthelayout
