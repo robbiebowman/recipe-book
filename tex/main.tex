@@ -1,6 +1,6 @@
 % !TeX program = pdflatex
 % Root LaTeX file for the recipe book.
-\documentclass[10pt]{memoir}
+\documentclass[11pt]{memoir}
 
 \input{preamble}
 
@@ -13,17 +13,21 @@
   \renewcommand{\contentsname}{Recipes}
   \tableofcontents*
   \mainmatter
+  \pagestyle{recipebook}
+  \recipecategory{Breads and Bakes}
   \input{content/02-recipes/recipe01}
   \input{content/02-recipes/recipe02}
   \input{content/02-recipes/recipe03}
   \input{content/02-recipes/recipe04}
+  \input{content/02-recipes/recipe10}
+  \recipecategory{Family Dinners}
   \input{content/02-recipes/recipe05}
   \input{content/02-recipes/recipe06}
   \input{content/02-recipes/recipe07}
   \input{content/02-recipes/recipe08}
-  \input{content/02-recipes/recipe09}
-  \input{content/02-recipes/recipe10}
   \input{content/02-recipes/recipe11}
+  \recipecategory{Pantry Staples}
+  \input{content/02-recipes/recipe09}
   \input{content/02-recipes/recipe12}
   \backmatter
   \input{content/92-about}

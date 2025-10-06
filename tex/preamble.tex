@@ -6,6 +6,11 @@
 \usepackage[utf8]{inputenc}
 \usepackage{microtype}
 \usepackage{graphicx}
+\usepackage[lining]{ebgaramond}
+\usepackage{multicol}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{ragged2e}
 
 % Page layout: memoir handles trim + margins directly.
 % Lulu spec: interior PDF must be 6.25 × 9.25 in (trim + 0.125 in bleed on three sides)
@@ -19,6 +24,130 @@
 \setheadfoot{14pt}{36pt}
 \setheaderspaces{*}{12pt}{*}
 \checkandfixthelayout
+
+\setlength{\parindent}{0.2in}
+\setlength{\parskip}{0pt}
+\setlength{\columnsep}{24pt}
+
+% Running header: section title left, folio right.
+\makepagestyle{recipebook}
+\makeevenhead{recipebook}{\small\textsc{\leftmark}}{}{{\small\thepage}}
+\makeoddhead{recipebook}{\small\textsc{\leftmark}}{}{{\small\thepage}}
+\makeevenfoot{recipebook}{}{}{}
+\makeoddfoot{recipebook}{}{}{}
+\aliaspagestyle{plain}{recipebook}
+
+\newcommand{\currentrecipesection}{Family Recipes}
+\newcommand{\setrecipesection}[1]{%
+  \gdef\currentrecipesection{#1}%
+  \markboth{\MakeUppercase{#1}}{\MakeUppercase{#1}}%
+}
+
+\setrecipesection{Family Recipes}
+
+% Typographic helpers for recipe hierarchy.
+% Provide small caps font macro (ebgaramond already offers true small caps).
+\newcommand{\smallcapsfont}{\scshape}
+\newcommand{\recipetitlefont}[1]{{\Large\smallcapsfont #1}}
+\newcommand{\recipeservesfont}[1]{{\itshape #1}}
+\newcommand{\ingredientgroupfont}[1]{{\smallcapsfont #1}}
+\newcommand{\methodheadingfont}{{\smallcapsfont Method}}
+
+\newlength{\ingredientqtywidth}
+\setlength{\ingredientqtywidth}{0.85in}
+\newlength{\ingredientsep}
+\setlength{\ingredientsep}{0.12in}
+\newlength{\ingredientdescwidth}
+
+% Ingredient layout helpers using multicol-only paragraphs.
+\NewDocumentEnvironment{ingredientgroup}{m}{%
+  \par\vspace{12pt}%
+  {\centering\ingredientgroupfont{#1}\par}%
+  \vspace{6pt}%
+  \raggedcolumns
+  \begin{multicols}{2}%
+    \setlength{\ingredientdescwidth}{\dimexpr\columnwidth-\ingredientqtywidth-\ingredientsep\relax}%
+    \setlength{\parindent}{0pt}%
+    \setlength{\parskip}{4pt}%
+}{%
+  \end{multicols}%
+}
+
+\NewDocumentCommand{\ingredient}{m+m}{%
+  \par\noindent
+  \makebox[\ingredientqtywidth][r]{#1}%
+  \hspace{\ingredientsep}%
+  \parbox[t]{\ingredientdescwidth}{\RaggedRight #2}%
+}
+
+\newcommand{\recipesubheading}[1]{%
+  \par\vspace{12pt}%
+  {\centering\ingredientgroupfont{#1}\par}%
+  \vspace{6pt}%
+}
+
+\newcommand{\recipenote}[1]{%
+  \par\vspace{10pt}
+  {\centering\itshape #1\par}%
+  \vspace{10pt}%
+}
+
+% Step list styling: hanging numbers with 4 pt spacing.
+\newlist{recipesteps}{enumerate}{1}
+\setlist[recipesteps]{%
+  label=\arabic*.,
+  labelsep=0.18in,
+  labelwidth=0.2in,
+  leftmargin=0pt,
+  itemindent=0.2in,
+  listparindent=0.2in,
+  itemsep=4pt,
+  parsep=0pt,
+  topsep=6pt
+}
+
+\NewDocumentEnvironment{method}{}{%
+  \par\vspace{12pt}%
+  {\centering\methodheadingfont\par}%
+  \vspace{6pt}%
+  \justifying
+  \begin{recipesteps}
+}{%
+  \end{recipesteps}
+  \par
+}
+
+\NewDocumentCommand{\step}{m}{\item #1}
+
+% Recipe title block with optional serves line.
+\NewDocumentCommand{\recipeheading}{o m}{%
+  \cleartorecto
+  \thispagestyle{recipebook}%
+  \Needspace{8\baselineskip}%
+  {\centering
+    {\recipetitlefont{#2}\par}%
+    \IfNoValueF{#1}{}{\vspace{0.25em}{\recipeservesfont{#1}\par}}%
+  }%
+  \vspace{10pt}%
+  \addcontentsline{toc}{chapter}{#2}%
+}
+
+\NewDocumentCommand{\recipecategory}{m}{%
+  \cleardoublepage
+  \setrecipesection{#1}%
+  \thispagestyle{recipebook}%
+  \addcontentsline{toc}{section}{#1}%
+  {\vspace*{0.35\textheight}\centering\Large\smallcapsfont #1\par}\vspace{2em}
+}
+
+\newcommand{\recipecontinuationimage}[1]{%
+  \clearpage
+  \thispagestyle{recipebook}%
+  \begin{center}
+    \includegraphics[width=\linewidth]{#1}
+  \end{center}%
+  \vspace{1em}%
+}
 
 \setcounter{secnumdepth}{0}
 \settocdepth{section}
@@ -34,17 +163,9 @@
   \clearpage
 }
 
-\newcommand{\recipeheading}[1]{%
-  \cleartorecto
-  \thispagestyle{plain}%
-  {\huge\bfseries #1\par}\vspace{1em}%
-  \addcontentsline{toc}{chapter}{#1}%
-  \markboth{#1}{#1}
-}
-
 \newcommand{\recipecontinuation}{%
   \cleartorecto
-  \thispagestyle{plain}%
+  \thispagestyle{recipebook}%
 }
 
 % Example metadata fallback; override via metadata.yaml if templating later.
