@@ -136,6 +136,8 @@
   \cleardoublepage
   \setrecipesection{#1}%
   \thispagestyle{recipebook}%
+  % Add breathing room before each category in the table of contents.
+  \addtocontents{toc}{\protect\addvspace{12pt}}%
   \addcontentsline{toc}{section}{#1}%
   {\vspace*{0.35\textheight}\centering\Large\smallcapsfont #1\par}\vspace{2em}
 }
