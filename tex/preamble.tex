@@ -37,6 +37,12 @@
 \makeoddfoot{recipebook}{}{}{}
 \aliaspagestyle{plain}{recipebook}
 
+\makepagestyle{recipebookplain}
+\makeevenhead{recipebookplain}{}{}{{\small\thepage}}
+\makeoddhead{recipebookplain}{}{}{{\small\thepage}}
+\makeevenfoot{recipebookplain}{}{}{}
+\makeoddfoot{recipebookplain}{}{}{}
+
 \newcommand{\currentrecipesection}{Family Recipes}
 \newcommand{\setrecipesection}[1]{%
   \gdef\currentrecipesection{#1}%
@@ -44,6 +50,16 @@
 }
 
 \setrecipesection{Family Recipes}
+
+\makeatletter
+\let\recipebook@printtoctitle\printtoctitle
+\renewcommand{\printtoctitle}[1]{%
+  \recipebook@printtoctitle{#1}%
+  \markboth{}{}%
+  \thispagestyle{recipebookplain}%
+}
+\renewcommand{\tocmark}{\markboth{}{}}%
+\makeatother
 
 % Typographic helpers for recipe hierarchy.
 % Provide small caps font macro (ebgaramond already offers true small caps).
@@ -135,7 +151,7 @@
 \NewDocumentCommand{\recipecategory}{m}{%
   \cleardoublepage
   \setrecipesection{#1}%
-  \thispagestyle{recipebook}%
+  \thispagestyle{recipebookplain}%
   % Add breathing room before each category in the table of contents.
   \addtocontents{toc}{\protect\addvspace{12pt}}%
   \addcontentsline{toc}{section}{#1}%
