@@ -1,5 +1,5 @@
 % Shared packages, typography, and custom commands live here.
-% Layout tuned for Lulu's hardcover requirements (6 × 9 in trim, 0.125 in bleed).
+% Layout tuned for 5.5 × 8.5 in trim with 0.125 in bleed on top/outside edges.
 
 \usepackage[english]{babel}
 \usepackage[T1]{fontenc}
@@ -14,12 +14,12 @@
 \usepackage{ragged2e}
 
 % Page layout: memoir handles trim + margins directly.
-% Lulu spec: interior PDF must be 6.25 × 9.25 in (trim + 0.125 in bleed on three sides)
-\setstocksize{9.25in}{6.25in}
-\settrimmedsize{9in}{6in}{*}
+% Digest spec: interior PDF must be 5.5 × 8.5 in trimmed with 0.125 in bleed (top/outside)
+\setstocksize{8.75in}{5.625in}
+\settrimmedsize{8.5in}{5.5in}{*}
 \settrims{0.125in}{0.125in}   % Bleed on top/outside edges
 % Safety margin: keep live content 0.5 in inside the trim on all edges
-\settypeblocksize{8in}{5in}{*}
+\settypeblocksize{7.4in}{4.5in}{*}
 \setlrmarginsandblock{0.5in}{0.5in}{1}
 \setulmarginsandblock{0.5in}{0.6in}{*}
 \setheadfoot{16pt}{36pt}
