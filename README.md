@@ -2,9 +2,17 @@
 
 ![The cover and the Lemon Roast Chicken spread](docs/hero.jpg)
 
-When I left for college, my mum wrote twelve recipe cards for the meals I grew up on. This repo transcribes them and typesets them into a small, Lulu-ready, linen-wrap hardcover.
+When I left for college, my mum wrote twelve recipe cards for the meals I grew up on. This repo transcribes them and typesets them into a small linen-wrap hardcover, printed through Lulu.
 
 It's set in LaTeX, using the `memoir` class and EB Garamond. Each recipe gets a spread: an illustration on the left and the recipe on the right. I made the illustrations from photographs, Midjourney and Photopea.
+
+## The printed book
+
+<p>
+  <img src="docs/printed-spread.jpg" width="32%" alt="Printed copies on a table, one open at Easy Chocolate Cake">
+  <img src="docs/printed-contents.jpg" width="32%" alt="The contents page of a printed copy">
+  <img src="docs/printed-index.jpg" width="32%" alt="The index of a printed copy">
+</p>
 
 ## Inside
 
